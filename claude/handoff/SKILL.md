@@ -67,19 +67,13 @@ Use `已完成並驗證` only when every acceptance check passed. Never report s
 ## watch
 
 1. Handle any tasks already in `inbox/` one at a time, as in **pick** (skip the "which one" question; take the oldest first).
-2. Start a Monitor (description `Codex handoff inbox`, `timeout_ms` 1800000) with this command:
+2. Start a Monitor (description `Codex handoff inbox`, `timeout_ms` 1800000) with exactly this command (a `/bin/sh` script, so it also works when the user's shell is zsh):
 
    ```bash
-   cd "__HANDOFF_DIR__/inbox" || exit 1
-   seen=" $(ls *.md 2>/dev/null | tr '\n' ' ') "
-   while true; do
-     for f in *.md; do
-       [ -e "$f" ] || continue
-       case "$seen" in *" $f "*) ;; *) echo "NEW_TASK $f"; seen="$seen$f ";; esac
-     done
-     sleep 2
-   done
+   /bin/sh "$HOME/.claude/hooks/handoff-watch.sh"
    ```
+
+   If it emits `WATCH_ERROR`, report the message and stop.
 3. Tell the user: 已開始監看收件匣，輸入 `/handoff stop` 可停止. Remember the monitor's task id.
 4. On each `NEW_TASK <file>` event, run **pick** for that file. Handle events one at a time.
 5. When the monitor expires after 30 minutes, re-arm it with the same command without asking, so the watch continues until the user stops it.

@@ -30,7 +30,8 @@ mkdir -p "$DIR/inbox" "$DIR/doing" "$DIR/done" "$CODEX_SKILL" "$CLAUDE_SKILL" "$
 fill "$HERE/SKILL.md"                  "${CODEX_SKILL}/SKILL.md"
 fill "$HERE/claude/handoff/SKILL.md"   "${CLAUDE_SKILL}/SKILL.md"
 fill "$HERE/hooks/handoff-inbox-check.sh" "$HOOK"
-chmod +x "$HOOK"
+fill "$HERE/hooks/handoff-watch.sh" "$(dirname "$HOOK")/handoff-watch.sh"
+chmod +x "$HOOK" "$(dirname "$HOOK")/handoff-watch.sh"
 
 echo "已安裝："
 echo "  收件匣        ${DIR}/{inbox,doing,done}"

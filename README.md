@@ -119,6 +119,7 @@ cd claude-handoff
 - `~/.codex/skills/claude-code-vscode-handoff/SKILL.md`：Codex 端
 - `~/.claude/skills/handoff/SKILL.md`：Claude Code 的 `/handoff`
 - `~/.claude/hooks/handoff-inbox-check.sh`：開新對話時的提醒（選配）
+- `~/.claude/hooks/handoff-watch.sh`：`/handoff watch` 用的監看腳本（用 `/bin/sh` 執行，zsh 使用者也不會因收件匣空的而出錯）
 
 提醒 hook 要自己加進 `~/.claude/settings.json` 的 `hooks.SessionStart`：
 
